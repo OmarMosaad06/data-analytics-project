@@ -239,7 +239,7 @@ The `results_log` table + a final comparison chart + 5–8 bullet findings.
 | D15 | Viz libraries | ⏳ | |
 | D16 | Main metric | F1 of the urgent class (evidence in notebook 8.2; used for the Grid Search, user raised no objection) | 2026-12-19 |
 | D23 | Recall-first rule | Second Grid Search on logistic regression (C × urgent weight, 30 combinations, notebook 9.7): highest recall among settings within 0.015 of the best F1. Gives C=3, urgent × 5: recall 0.852, precision 0.659, F1 0.743. | 2026-12-19 |
-| D17 result | Stacking | Helpers kept, option B (3 classes) for Confusion/Sentiment. Main model F1 0.743 → 0.752 (strict check 0.755), ceiling with real labels 0.812 (notebook §10) | 2026-12-19 |
+| D17 result | Stacking | Helpers kept, `C=3` for all of them, option B (3 classes) for Confusion/Sentiment. Main model F1 0.743 → 0.752 (strict check 0.754), ceiling with real labels 0.812 (notebook §10) | 2026-12-19 |
 | D22 | Main model after tuning | Logistic regression, l2, C=3, urgent × 5. CV: recall 0.852, precision 0.659, F1 0.743, gap 0.100. C=10 memorises more (gap 0.130); weight 6 costs too many false alarms (notebook 9.8). User asked me to take the decision | 2026-12-19 |
 | – | SMOTE / undersampling | Not used: `class_weight` covers the imbalance, and Lecture 8.2 presents it as the way to avoid resampling | 2026-12-19 |
 | – | scikit-learn version | 1.7.2 in Colab, because newer versions deprecate or remove the Lecture 8 parameters (`penalty`, `C`, `dual`) | 2026-12-19 |

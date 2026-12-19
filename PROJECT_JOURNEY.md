@@ -21,7 +21,7 @@ This file records what we tried, what happened, what we decided and why, includi
 | Starting point | Default logistic regression | 0.61 | 0.83 | 0.702 |
 | Best F1 after Grid Search | Logistic regression, `C=3`, urgent × 2 | 0.766 | 0.750 | 0.758 |
 | **Chosen model (recall first)** | **Logistic regression, `C=3`, urgent × 5** | **0.852** | **0.659** | **0.743** |
-| **With helper models** | **Same model + 5 predicted labels** | **0.854** | **0.673** | **0.752** |
+| **With helper models** | **Same model + 5 predicted labels** | **0.855** | **0.671** | **0.752** |
 
 The chosen model finds 85% of urgent posts. The default model found 61%.
 
@@ -119,18 +119,21 @@ Changing one setting at a time:
 
 ### Iteration 11: Helper models / stacking (D17; notebook 10)
 - **Idea:** we cannot use the human labels directly (leakage), so five helper models predict them and the main model uses the predictions.
-- **Yes/no helpers** (logistic regression, F1 on unseen posts): Question 0.853, Opinion 0.848, Answer 0.678.
+- **Yes/no helpers** (logistic regression, F1 on unseen posts): Question 0.849, Opinion 0.848, Answer 0.678.
+- **Changed our mind on `C`:** the Question helper scored best with `C=10` (F1 0.853, gap 0.078), but we use `C=3` (0.849, gap 0.052). It memorises less and the main model's F1 is the same. `C=30` clearly overfits (gap 0.112).
+- **Accuracy against guessing:** Question 94% (guessing 80%), Answer 84% (80%), Opinion 83% (57%), Confusion 74% (51%), Sentiment 73% (55%).
 - **Confusion and Sentiment, two options:** linear regression on the score (R² 0.36 and 0.44), or three classes with logistic regression (macro F1 0.73 and 0.69).
 - **What failed:** linear regression with 10,000 words reached R² 0.88–0.91 on studied posts but about −1.5 on unseen ones, a textbook case of overfitting. Limiting it to 300–500 words fixed it.
 
 | Main model | Recall | Precision | F1 | False alarms | Urgent missed |
 |---|---|---|---|---|---|
 | Without labels | 0.852 | 0.659 | 0.743 | 1,948 | 652 |
-| Predicted labels, scores | 0.848 | 0.674 | 0.751 | 1,812 | 672 |
-| **Predicted labels, 3 classes (kept)** | **0.854** | **0.673** | **0.752** | 1,834 | 645 |
+| Predicted labels, scores | 0.851 | 0.670 | 0.749 | 1,853 | 658 |
+| **Predicted labels, 3 classes (kept)** | **0.855** | **0.671** | **0.752** | 1,853 | 639 |
 | Real labels (ceiling, leaky) | 0.900 | 0.740 | 0.812 | 1,398 | 439 |
 
-- **Result:** a small gain, but F1 improved in all 5 folds. A stricter check, where the helpers never see any label of the scored posts, gave F1 0.755, so the gain is not caused by leakage.
+- **Result:** a small gain, but F1 improved in all 5 folds. A stricter check, where the helpers never see any label of the scored posts, gave F1 0.754, so the gain is not caused by leakage.
+- **Weakest point:** when the Sentiment helper says "negative", it is right only 49% of the time (negative posts are 15% of all posts). Leaving any one helper out changes the main model's F1 by 0.004 or less, so we keep all five.
 - **Why only a small gain:** the helpers read the same text as the main model, so much of what they add is already there.
 
 ### Consistency check: the same seed everywhere
