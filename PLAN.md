@@ -2,7 +2,8 @@
 
 **Status:** D1–D8 decided and §0–§3 built and tested (2026-12-02). Next: D9–D14 (encoding, split, feature selection).
 **Rule:** You make every decision. Each one is marked `[D#]` with a recommendation and a status.
-**Principle:** Use only what the lectures teach **and** what this dataset needs. Anything else is left out, with the reason written down.
+**Principle:** Use only what the lectures teach **and** what this dataset needs.
+**Rule (2026-12-19): evidence in code.** Every fact behind a decision must be computed in the notebook, not stated from outside analysis. Any detected property of the data that we use (distribution, structure, duplicates, leakage links, etc.) must also be shown in a graph. Anything else is left out, with the reason written down.
 
 ---
 
@@ -194,6 +195,9 @@ The `results_log` table + a final comparison chart + 5–8 bullet findings.
 4. Build §7–§8 → decide D15–D16 → run the tuning.
 5. §9 summary → final review.
 
+## 6b. Stacking with the human labels (requested 2026-12-19, design pending: D17)
+The leaky human labels (e.g. Question, Confusion) are **predicted from the post (text + metadata)** by auxiliary models. Their predictions become extra inputs to the urgency model. Compare the urgency model **with vs. without** these predicted features. Out-of-fold predictions are required on the training set so the urgency model never sees overfit in-sample predictions.
+
 ## 7. Decision log
 | ID | Decision | Choice | Date |
 |---|---|---|---|
@@ -213,3 +217,4 @@ The `results_log` table + a final comparison chart + 5–8 bullet findings.
 | D14 | k for SelectKBest | ⏳ | |
 | D15 | Viz libraries | ⏳ | |
 | D16 | Main metric | ⏳ | |
+| D17 | Stacking design (which labels, model per label, comparisons) | ⏳ | |
