@@ -212,6 +212,13 @@ The `results_log` table + a final comparison chart + 5–8 bullet findings.
 - 10.1 **KNN** → a future section (one more model in the results_log).
 - 10.2 **Ensembles** (bagging, boosting, stacking, decision tree / random forest) → stacking is used in 6b; the rest will be planned when we reach it.
 
+## 6d. Models and clustering (user's decisions, 2026-12-19)
+- **Models:** logistic regression (Lecture 8.2), random forest (Lecture 10.2), SVM (`SVC`, Lecture 11) and KNN (Lecture 10.1).
+- **Method:** list every hyperparameter in the lectures → mark which ones can change the predictions → test those one at a time → put only the most important ones in the grid.
+- **Order:** tune the models without helper labels first (the baseline), then build the helper models (6b) and compare without / with predicted / with real labels.
+- **Tuning:** Grid Search only (Lecture 8.1), 5-fold CV on the training set. Each model is compared default vs tuned. Random Search is dropped.
+- **Clustering (Week 13), last section:** K-Means on the posts without using the urgency label; K from the elbow method and Silhouette score. Each cluster is then named urgent / not urgent from the **training** posts and scored on unseen posts with the same F1, plus the Adjusted Rand Index (the lecture's external metric). It is unsupervised, so it is expected to score below the three trained models.
+
 ## 7. Decision log
 | ID | Decision | Choice | Date |
 |---|---|---|---|
@@ -233,4 +240,8 @@ The `results_log` table + a final comparison chart + 5–8 bullet findings.
 | D16 | Main metric | ⏳ proposed: F1 of the urgent class (evidence in notebook 8.2) | |
 | – | SMOTE / undersampling | Not used: `class_weight` covers the imbalance, and Lecture 8.2 presents it as the way to avoid resampling | 2026-12-19 |
 | – | scikit-learn version | 1.7.2 in Colab, because newer versions deprecate or remove the Lecture 8 parameters (`penalty`, `C`, `dual`) | 2026-12-19 |
+| D18 | Models to tune | Logistic regression, random forest, SVM, KNN (replaces D3's logistic-only choice) | 2026-12-19 |
+| D19 | Tuning method | Grid Search only; Random Search dropped | 2026-12-19 |
+| D21 | Grid ranges | LR: C 0.1/1/3/10, weight none/2×/balanced, l1/l2 (24). KNN: k 3–13 odd, uniform/distance, euclidean/cosine (24; Manhattan dropped, slow). RF: 100 trees, depth none/50, leaf 1/3/5, sqrt/log2, weight none/balanced (24). SVM: linear C 0.1/1/10, rbf C 1/10 with gamma scale/0.01, weight none/balanced (14). Reduced to run on an 8 GB M1 Mac with `run_grid.sh` | 2026-12-19 |
+| D20 | Clustering | Last section: K-Means, clusters compared with urgency (6d) | 2026-12-19 |
 | D17 | Stacking design | All 5 labels; yes/no → logistic; Confusion/Sentiment → test linear regression + SelectKBest vs 3-class logistic; out-of-fold; compare without / predicted / real; lecture-only overfitting checks | 2026-12-19 |
