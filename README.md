@@ -13,6 +13,7 @@ We apply the course lectures, one notebook section per lecture, to the **Stanfor
 | `stanfordMOOCForumPostsSet.xlsx` | The dataset (Sheet1) |
 | `Run_Grid_Search.ipynb` | Reruns the slow KNN, random forest and SVM grids in Colab (about 2 hours). `run_grid.sh` / `run_grid.bat` do the same on a Mac / Windows laptop |
 | `grid_results/` | Saved Grid Search results |
+| `PROJECT_JOURNEY.md` | Everything we tried, what worked, what failed and why (for the report) |
 | `PLAN.md` | The full plan and the **decision log**, with every choice made and why |
 
 ## How to run (Google Colab)
