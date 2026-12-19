@@ -193,11 +193,11 @@ Done: §0–§5, §8 (logistic regression), §9 (Grid Search on four models, rec
 
 1. [ ] **Linear-regression comparison (D1):** predict the 1–7 urgency score, call a predicted score above 4 urgent, and compare with the main model on the same folds (MAE, MSE, R² and F1).
 2. [ ] **Error analysis (D2, D7):** which urgent posts are missed, what causes the false alarms, and the 6 texts with conflicting labels.
-3. [ ] **Final test:** the main model with helpers on the untouched 20% test set, used **once**, after every decision is final.
+3. [ ] **Final test:** the main model (with helpers: recommended, ⏳ user to confirm) on the untouched 20% test set, used **once**, after every decision is final.
 4. [ ] **Full run and wrap-up:** run the whole notebook from top to bottom, write the final summary, finish `PROJECT_JOURNEY.md`.
 
 **Optional, not decided yet (before step 3):**
-- [ ] Overlapping clustering (Gaussian Mixture or Fuzzy C-Means, Week 13), because the four types overlap (Silhouette 0.29). The clusters are also being reviewed by the group.
+- [ ] Overlapping clustering (Gaussian Mixture or Fuzzy C-Means, Week 13), because the four types overlap (Silhouette 0.29). A friend of the user is also reviewing the clusters.
 - [ ] Decision tree and boosting (Lecture 10.2).
 
 ## 6b. Stacking with the human labels (Lecture 10.2: ensemble learning / stacking). D17 decided 2026-12-19
