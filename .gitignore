@@ -1,0 +1,12 @@
+# Lecture slides stay local (course material, not shared in the repo)
+*.pdf
+
+# Excel/Office temporary lock files
+~$*
+
+# OS / editor clutter
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+.vscode/
+.idea/
