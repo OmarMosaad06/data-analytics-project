@@ -37,7 +37,7 @@ If your folder is somewhere else, change `PROJECT_DIR` in the setup cell.
 | Visualization (charts used in every section) | 7 | ✅ |
 | §8 Logistic regression: baseline + parameter study | 8 | ✅ |
 | §9 Grid Search: logistic regression, KNN, random forest, SVM | 8, 10, 11 | ✅ |
-| Stacking with helper models | 10 | ⏳ next |
+| §10 Helper models (stacking) | 10 | ✅ |
 | Clustering | 13 | ⏳ |
 
 ## Key decisions so far (details in `PLAN.md`)

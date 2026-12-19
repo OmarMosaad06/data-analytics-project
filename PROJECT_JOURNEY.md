@@ -21,6 +21,7 @@ This file records what we tried, what happened, what we decided and why, includi
 | Starting point | Default logistic regression | 0.61 | 0.83 | 0.702 |
 | Best F1 after Grid Search | Logistic regression, `C=3`, urgent × 2 | 0.766 | 0.750 | 0.758 |
 | **Chosen model (recall first)** | **Logistic regression, `C=3`, urgent × 5** | **0.852** | **0.659** | **0.743** |
+| **With helper models** | **Same model + 5 predicted labels** | **0.854** | **0.673** | **0.752** |
 
 The chosen model finds 85% of urgent posts. The default model found 61%.
 
@@ -116,6 +117,22 @@ Changing one setting at a time:
 - `C=10` memorises the most. Weight 6 memorises the least, but its extra alarms cost too much.
 - **Chosen:** `C=3`, urgent × 5. Out of 4,410 urgent posts it finds 3,758 and misses 652, with 1,947 false alarms. Recall stays between 0.828 and 0.881 in all 5 folds.
 
+### Iteration 11: Helper models / stacking (D17; notebook 10)
+- **Idea:** we cannot use the human labels directly (leakage), so five helper models predict them and the main model uses the predictions.
+- **Yes/no helpers** (logistic regression, F1 on unseen posts): Question 0.853, Opinion 0.848, Answer 0.678.
+- **Confusion and Sentiment, two options:** linear regression on the score (R² 0.36 and 0.44), or three classes with logistic regression (macro F1 0.73 and 0.69).
+- **What failed:** linear regression with 10,000 words reached R² 0.88–0.91 on studied posts but about −1.5 on unseen ones, a textbook case of overfitting. Limiting it to 300–500 words fixed it.
+
+| Main model | Recall | Precision | F1 | False alarms | Urgent missed |
+|---|---|---|---|---|---|
+| Without labels | 0.852 | 0.659 | 0.743 | 1,948 | 652 |
+| Predicted labels, scores | 0.848 | 0.674 | 0.751 | 1,812 | 672 |
+| **Predicted labels, 3 classes (kept)** | **0.854** | **0.673** | **0.752** | 1,834 | 645 |
+| Real labels (ceiling, leaky) | 0.900 | 0.740 | 0.812 | 1,398 | 439 |
+
+- **Result:** a small gain, but F1 improved in all 5 folds. A stricter check, where the helpers never see any label of the scored posts, gave F1 0.755, so the gain is not caused by leakage.
+- **Why only a small gain:** the helpers read the same text as the main model, so much of what they add is already there.
+
 ### Consistency check: the same seed everywhere
 - **What:** `random_state=42` is now set on every model that accepts it, as well as the train/test split and the folds. KNN has no random step, so it has no such setting.
 - **Result:** we reran the logistic regression experiments and every score matched the earlier ones. KNN, random forest and SVM were not rerun: random forest already used 42, and our SVM setup does not use the seed.
@@ -133,7 +150,7 @@ Changing one setting at a time:
 7. **Plan for computing time:** small grids first, save results as you go, never repeat a slow run.
 
 ## 4. Still to do
-- [ ] **Helper models (stacking, D17):** predict the five human labels from each post and feed the predictions to the main model. Compare: without labels / with predicted labels / with real labels (ceiling only).
+- [x] **Helper models (stacking, D17):** done, see iteration 11
 - [ ] **Linear-regression comparison (D1)**
 - [ ] **Clustering (D20):** does K-Means find urgent posts without using the labels?
 - [ ] **Error analysis,** including the 6 texts with conflicting labels
