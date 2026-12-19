@@ -30,9 +30,11 @@ If your folder is somewhere else, change `PROJECT_DIR` in the setup cell.
 | §3 Outliers | 3 | ✅ |
 | §4 Encoding (TF-IDF, Word2Vec comparison, one-hot) | 4 | ✅ |
 | Train/test split (section 4.5) | 6 | ✅ |
-| §6 Feature selection | 5 | ⏳ next |
-| §7 Visualization | 7 | ⏳ |
-| §8 Logistic regression + Grid/Random Search | 8 | ⏳ |
+| §5 Feature selection | 5 | ✅ |
+| Visualization (charts used in every section) | 7 | ✅ |
+| §8 Logistic regression: baseline + parameter study | 8 | ✅ |
+| §8 Grid Search and Random Search | 8 | ⏳ next |
+| Stacking with helper models | 10 | ⏳ |
 
 ## Key decisions so far (details in `PLAN.md`)
 - **Target:** urgent yes/no (Urgency > 4) → logistic regression, plus a small linear-regression comparison.

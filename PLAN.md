@@ -1,6 +1,6 @@
 # Plan: Applying Lectures 1–8 to the Stanford MOOC Forum Posts Dataset (Google Colab)
 
-**Status:** D1–D8 decided and §0–§3 built and tested (2026-12-02). Next: D9–D14 (encoding, split, feature selection).
+**Status (2026-12-19):** §0–§5 done. Lecture 8: baseline and parameter study done (8.1–8.7). Next: D16, Grid/Random Search, then stacking.
 **Rule:** You make every decision. Each one is marked `[D#]` with a recommendation and a status.
 **Principle:** Use only what the lectures teach **and** what this dataset needs.
 **Rule (2026-12-19): evidence in code.** Every fact behind a decision must be computed in the notebook, not stated from outside analysis. Any detected property of the data that we use (distribution, structure, duplicates, leakage links, etc.) must also be shown in a graph. Anything else is left out, with the reason written down.
@@ -225,10 +225,12 @@ The `results_log` table + a final comparison chart + 5–8 bullet findings.
 | D8 / D8b | Outlier handling / ML detectors | Keep all rows + log1p on up_count, reads, text_len (scaling in pipeline) / Isolation Forest & DBSCAN skipped | 2026-12-02 |
 | D9 | Encoding per column | Course name one-hot (CourseType dropped); binary 0/1; text = TF-IDF. 5-fold CV F1: TF-IDF 0.756, BoW 0.755, Word2Vec 0.657 (notebook 4.6) | 2026-12-19 |
 | D10 | created_at usage | `course_week` (weeks since the course's first post, 10+ merged), one-hot. Urgency rises mid-course then falls; gain in F1 is only about +0.001, within fold variation (4.3, 4.7) | 2026-12-19 |
-| D11 | TF-IDF parameters | ⏳ | |
+| D11 | TF-IDF parameters | Words + word pairs, min_df=2, sublinear, `?`/`!` kept, no stop-word removal. Every tested change lowered CV F1 (notebook 5.5) | 2026-12-19 |
 | D12 | Split ratio | 80/20 stratified, seed 42 (lecture default; set early because 4.6 needs it, user can still change it) | 2026-12-19 |
-| D13 | MI / RFE inclusion | ⏳ | |
-| D14 | k for SelectKBest | ⏳ | |
+| D13 | MI / RFE inclusion | Both shown on the metadata, next to ANOVA. All metadata kept except the constant `anonymous_to_peers` (5.3, 5.7) | 2026-12-19 |
+| D14 | k for SelectKBest | 10,000 words by Chi-square. CV F1 0.752 vs 0.757 with all words, gap 0.130 vs 0.218 (5.6) | 2026-12-19 |
 | D15 | Viz libraries | ⏳ | |
-| D16 | Main metric | ⏳ | |
+| D16 | Main metric | ⏳ proposed: F1 of the urgent class (evidence in notebook 8.2) | |
+| – | SMOTE / undersampling | Not used: `class_weight` covers the imbalance, and Lecture 8.2 presents it as the way to avoid resampling | 2026-12-19 |
+| – | scikit-learn version | 1.7.2 in Colab, because newer versions deprecate or remove the Lecture 8 parameters (`penalty`, `C`, `dual`) | 2026-12-19 |
 | D17 | Stacking design | All 5 labels; yes/no → logistic; Confusion/Sentiment → test linear regression + SelectKBest vs 3-class logistic; out-of-fold; compare without / predicted / real; lecture-only overfitting checks | 2026-12-19 |
