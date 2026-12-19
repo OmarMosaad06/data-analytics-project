@@ -28,9 +28,9 @@ If your folder is somewhere else, change `PROJECT_DIR` in the setup cell.
 | §1 Loading and inspection | 1 | ✅ |
 | §2 Missing values + duplicates | 2 | ✅ |
 | §3 Outliers | 3 | ✅ |
-| §4 Encoding (TF-IDF, one-hot) | 4 | ⏳ next |
-| §5 Train/test split | 6 | ⏳ |
-| §6 Feature selection | 5 | ⏳ |
+| §4 Encoding (TF-IDF, Word2Vec comparison, one-hot) | 4 | ✅ |
+| Train/test split (section 4.5) | 6 | ✅ |
+| §6 Feature selection | 5 | ⏳ next |
 | §7 Visualization | 7 | ⏳ |
 | §8 Logistic regression + Grid/Random Search | 8 | ⏳ |
 

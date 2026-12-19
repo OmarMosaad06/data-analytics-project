@@ -223,10 +223,10 @@ The `results_log` table + a final comparison chart + 5–8 bullet findings.
 | D6 | Missing-value actions | Drop comment_thread_id; delete the 19 metadata-less rows + 1 empty text; correct CourseType (2) from the course-name lookup; no imputation needed | 2026-12-02 |
 | D7 | Duplicates | Option 1: normalize text → one row per text group (urgency = group mean); the 6 label-conflicting groups (17 rows) are excluded from training and analysed in the report; the 2 split-post IDs are left as is; then a normal stratified split | 2026-12-02 |
 | D8 / D8b | Outlier handling / ML detectors | Keep all rows + log1p on up_count, reads, text_len (scaling in pipeline) / Isolation Forest & DBSCAN skipped | 2026-12-02 |
-| D9 | Encoding per column | ⏳ | |
-| D10 | created_at usage | ⏳ | |
+| D9 | Encoding per column | Course name one-hot (CourseType dropped); binary 0/1; text = TF-IDF. 5-fold CV F1: TF-IDF 0.756, BoW 0.755, Word2Vec 0.657 (notebook 4.6) | 2026-12-19 |
+| D10 | created_at usage | `course_week` (weeks since the course's first post, 10+ merged), one-hot. Urgency rises mid-course then falls; gain in F1 is only about +0.001, within fold variation (4.3, 4.7) | 2026-12-19 |
 | D11 | TF-IDF parameters | ⏳ | |
-| D12 | Split ratio | ⏳ | |
+| D12 | Split ratio | 80/20 stratified, seed 42 (lecture default; set early because 4.6 needs it, user can still change it) | 2026-12-19 |
 | D13 | MI / RFE inclusion | ⏳ | |
 | D14 | k for SelectKBest | ⏳ | |
 | D15 | Viz libraries | ⏳ | |

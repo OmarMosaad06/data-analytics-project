@@ -10,3 +10,6 @@
 __pycache__/
 .vscode/
 .idea/
+
+# Word2Vec cache created by the notebook
+w2v_cache/
