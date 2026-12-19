@@ -136,6 +136,21 @@ Changing one setting at a time:
 - **Weakest point:** when the Sentiment helper says "negative", it is right only 49% of the time (negative posts are 15% of all posts). Leaving any one helper out changes the main model's F1 by 0.004 or less, so we keep all five.
 - **Why only a small gain:** the helpers read the same text as the main model, so much of what they add is already there.
 
+### Iteration 12: Clustering, from finding urgent posts to describing them (D20, D24; notebook 11)
+- **First idea:** use K-Means to *find* urgent posts without labels. **(side test)** Clustering the text gave F1 0.48, because posts group by topic and not by urgency. Clustering the helper predictions gave 0.71, still below the main model's 0.75.
+- **Changed direction:** the main model already finds urgent posts, so we used clustering to answer a new question: *what types* of urgent posts are there?
+- **Number of groups:** the Silhouette score is highest at K = 4 (0.292).
+
+| Type | Posts | Really urgent | What stands out |
+|---|---|---|---|
+| Confused question | 2,762 (49%) | 78% | asks for an explanation |
+| Complaint or problem | 1,473 (26%) | 69% | negative; essays, peer grading, submitting |
+| Discussion | 967 (17%) | 40% | opinions and answers; many of our false alarms |
+| Friendly feedback | 422 (8%) | 53% | positive, thankful |
+
+- **Are the groups accidental?** No: with five other random starts the types are almost identical (Adjusted Rand Index 0.99 to 1.00). They do overlap, so the borders are not sharp.
+- **Topics from the words:** 11 readable topics (homework, peer grading, statistics, videos, certificates, …), but weaker: Silhouette 0.05 and Adjusted Rand Index 0.60 to 0.75. Several simply follow one course.
+
 ### Consistency check: the same seed everywhere
 - **What:** `random_state=42` is now set on every model that accepts it, as well as the train/test split and the folds. KNN has no random step, so it has no such setting.
 - **Result:** we reran the logistic regression experiments and every score matched the earlier ones. KNN, random forest and SVM were not rerun: random forest already used 42, and our SVM setup does not use the seed.
@@ -155,7 +170,7 @@ Changing one setting at a time:
 ## 4. Still to do
 - [x] **Helper models (stacking, D17):** done, see iteration 11
 - [ ] **Linear-regression comparison (D1)**
-- [ ] **Clustering (D20):** does K-Means find urgent posts without using the labels?
+- [x] **Clustering (D24):** done, see iteration 12
 - [ ] **Error analysis,** including the 6 texts with conflicting labels
 - [ ] **Final result on the test set,** used once
 

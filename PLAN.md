@@ -1,6 +1,6 @@
 # Plan: Applying Lectures 1–8 to the Stanford MOOC Forum Posts Dataset (Google Colab)
 
-**Status (2026-12-19):** §0–§5, §8, §9 and §10 (helper models) done. Next: linear-regression comparison (D1), clustering (D20), error analysis, then the final test-set result.
+**Status (2026-12-20):** §0–§5, §8–§11 done. Next: linear-regression comparison (D1), error analysis, then the final test-set result.
 **Rule:** You make every decision. Each one is marked `[D#]` with a recommendation and a status.
 **Principle:** Use only what the lectures teach **and** what this dataset needs.
 **Rule (2026-12-19): evidence in code.** Every fact behind a decision must be computed in the notebook, not stated from outside analysis. Any detected property of the data that we use (distribution, structure, duplicates, leakage links, etc.) must also be shown in a graph. Anything else is left out, with the reason written down.
@@ -239,6 +239,7 @@ The `results_log` table + a final comparison chart + 5–8 bullet findings.
 | D15 | Viz libraries | ⏳ | |
 | D16 | Main metric | F1 of the urgent class (evidence in notebook 8.2; used for the Grid Search, user raised no objection) | 2026-12-19 |
 | D23 | Recall-first rule | Second Grid Search on logistic regression (C × urgent weight, 30 combinations, notebook 9.7): highest recall among settings within 0.015 of the best F1. Gives C=3, urgent × 5: recall 0.852, precision 0.659, F1 0.743. | 2026-12-19 |
+| D24 | Clustering goal (replaces the goal in D20) | Group the posts *predicted as urgent* into types, choose K by elbow/Silhouette, and judge if the groups make sense (the lecturer's idea, as the user understood it). Result: 4 types, notebook §11 | 2026-12-20 |
 | D17 result | Stacking | Helpers kept, `C=3` for all of them, option B (3 classes) for Confusion/Sentiment. Main model F1 0.743 → 0.752 (strict check 0.754), ceiling with real labels 0.812 (notebook §10) | 2026-12-19 |
 | D22 | Main model after tuning | Logistic regression, l2, C=3, urgent × 5. CV: recall 0.852, precision 0.659, F1 0.743, gap 0.100. C=10 memorises more (gap 0.130); weight 6 costs too many false alarms (notebook 9.8). User asked me to take the decision | 2026-12-19 |
 | – | SMOTE / undersampling | Not used: `class_weight` covers the imbalance, and Lecture 8.2 presents it as the way to avoid resampling | 2026-12-19 |

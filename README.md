@@ -38,7 +38,7 @@ If your folder is somewhere else, change `PROJECT_DIR` in the setup cell.
 | §8 Logistic regression: baseline + parameter study | 8 | ✅ |
 | §9 Grid Search: logistic regression, KNN, random forest, SVM | 8, 10, 11 | ✅ |
 | §10 Helper models (stacking) | 10 | ✅ |
-| Clustering | 13 | ⏳ |
+| §11 Clustering: types of urgent posts | 13 | ✅ |
 
 ## Key decisions so far (details in `PLAN.md`)
 - **Target:** urgent yes/no (Urgency > 4) → logistic regression, plus a small linear-regression comparison.
