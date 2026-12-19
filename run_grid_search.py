@@ -35,10 +35,10 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import SVC
 
 W2 = {0: 1, 1: 2}                          # a mistake on an urgent post counts twice
-models = {"Logistic regression": LogisticRegression(solver="liblinear", max_iter=1000),
+models = {"Logistic regression": LogisticRegression(solver="liblinear", max_iter=1000, random_state=RANDOM_STATE),
           "KNN": KNeighborsClassifier(algorithm="brute"),
           "Random forest": RandomForestClassifier(random_state=RANDOM_STATE),
-          "SVM": SVC(cache_size=200)}      # MB of memory per worker
+          "SVM": SVC(cache_size=200, random_state=RANDOM_STATE)}      # MB of memory per worker
 grids = {
     "Logistic regression": {"C": [0.1, 1, 3, 10], "class_weight": [None, W2, "balanced"], "penalty": ["l1", "l2"]},
     "KNN": {"n_neighbors": [3, 5, 7, 9, 11, 13], "weights": ["uniform", "distance"], "metric": ["euclidean", "cosine"]},

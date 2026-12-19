@@ -18,7 +18,7 @@ This file records what we tried, what happened, what we decided and why, includi
 | Step | Model | Recall | Precision | F1 |
 |---|---|---|---|---|
 | Always answer "not urgent" | – | 0 | – | 0 (but 81% accuracy) |
-| Starting point | Default logistic regression | 0.61 | 0.83 | 0.700 |
+| Starting point | Default logistic regression | 0.61 | 0.83 | 0.702 |
 | Best F1 after Grid Search | Logistic regression, `C=3`, urgent × 2 | 0.766 | 0.750 | 0.758 |
 | **Chosen model (recall first)** | **Logistic regression, `C=3`, urgent × 5** | **0.852** | **0.659** | **0.743** |
 
@@ -115,6 +115,11 @@ Changing one setting at a time:
 
 - `C=10` memorises the most. Weight 6 memorises the least, but its extra alarms cost too much.
 - **Chosen:** `C=3`, urgent × 5. Out of 4,410 urgent posts it finds 3,758 and misses 652, with 1,947 false alarms. Recall stays between 0.828 and 0.881 in all 5 folds.
+
+### Consistency check: the same seed everywhere
+- **What:** `random_state=42` is now set on every model that accepts it, as well as the train/test split and the folds. KNN has no random step, so it has no such setting.
+- **Result:** we reran the logistic regression experiments and every score matched the earlier ones. KNN, random forest and SVM were not rerun: random forest already used 42, and our SVM setup does not use the seed.
+- **One deliberate exception (notebook 8.6):** the `saga` solver is also run with seed 150, to show how little the seed matters. Only 1 of 23,236 predictions changed.
 
 ---
 
