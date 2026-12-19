@@ -195,8 +195,22 @@ The `results_log` table + a final comparison chart + 5–8 bullet findings.
 4. Build §7–§8 → decide D15–D16 → run the tuning.
 5. §9 summary → final review.
 
-## 6b. Stacking with the human labels (requested 2026-12-19, design pending: D17)
-The leaky human labels (e.g. Question, Confusion) are **predicted from the post (text + metadata)** by auxiliary models. Their predictions become extra inputs to the urgency model. Compare the urgency model **with vs. without** these predicted features. Out-of-fold predictions are required on the training set so the urgency model never sees overfit in-sample predictions.
+## 6b. Stacking with the human labels (Lecture 10.2: ensemble learning / stacking). D17 decided 2026-12-19
+**Idea (user's request):** the leaky human labels are **predicted from the post** (text + metadata) by helper ("base") models. Their predictions become extra inputs to the urgency ("meta") model.
+- **Labels (①):** all 5: Question, Answer, Opinion, Confusion, Sentiment.
+- **Helper models (②):**
+  - Question / Answer / Opinion (yes/no) → logistic regression → probability.
+  - Confusion / Sentiment (1–7) → **test both**:
+    (a) linear regression on the score + SelectKBest (Lecture 5); the number of words is chosen from a train-vs-CV table, reported with MAE/MSE/R² (Lecture 8.1);
+    (b) 3-class logistic regression (< 4 / = 4 / > 4, as in YouEDU, EDM 2015) → class probabilities (Lecture 8.2 `multi_class`).
+    The urgency model's final F1 picks the winner. Pre-check on our data: plain linear regression overfit (train R² 1.00 / test 0.09); top-500 words gave test R² 0.27 vs 0.25 for 3-class logistic. This evidence is to be reproduced in the notebook.
+- **No leakage through the helpers:** on the training set the helper predictions are made **out-of-fold** with k-fold CV (Lecture 6), i.e. "each base learner makes predictions on an unseen dataset" (Lecture 10.2). For the test set, the helpers are trained on the full training set.
+- **Comparison (③):** urgency model **without** labels vs **with predicted** labels vs **with real** labels (ceiling, leaky, never the final model).
+- **Overfitting detection (lecture-only):** for every model, training score vs cross-validation score and the gap (Lecture 6 symptom, Lecture 8.2 code); train-vs-CV tables over settings (words kept, C), as in Lecture 10.2's decision-tree table, drawn as line charts (Lecture 7). No validation or learning curves (not in the lectures).
+
+## 6c. Lecture 10 (new PDFs, 2026-12-19)
+- 10.1 **KNN** → a future section (one more model in the results_log).
+- 10.2 **Ensembles** (bagging, boosting, stacking, decision tree / random forest) → stacking is used in 6b; the rest will be planned when we reach it.
 
 ## 7. Decision log
 | ID | Decision | Choice | Date |
@@ -217,4 +231,4 @@ The leaky human labels (e.g. Question, Confusion) are **predicted from the post 
 | D14 | k for SelectKBest | ⏳ | |
 | D15 | Viz libraries | ⏳ | |
 | D16 | Main metric | ⏳ | |
-| D17 | Stacking design (which labels, model per label, comparisons) | ⏳ | |
+| D17 | Stacking design | All 5 labels; yes/no → logistic; Confusion/Sentiment → test linear regression + SelectKBest vs 3-class logistic; out-of-fold; compare without / predicted / real; lecture-only overfitting checks | 2026-12-19 |
