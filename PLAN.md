@@ -188,12 +188,17 @@ The `results_log` table + a final comparison chart + 5–8 bullet findings.
 - DBSCAN/Isolation Forest outlier removal: few numeric features; outliers are real (pending D8b).
 - `warm_start`/`n_jobs`/`verbose` runs: they change speed or logging, not results.
 
-## 6. Order of work (once approved)
-1. You answer D1–D4 → I update this file.
-2. Build §0–§3 → you review the outputs → decide D5–D8.
-3. Build §4–§6 → decide D9–D14.
-4. Build §7–§8 → decide D15–D16 → run the tuning.
-5. §9 summary → final review.
+## 6. Remaining steps (updated 2026-12-20)
+Done: §0–§5, §8 (logistic regression), §9 (Grid Search on four models, recall-first choice), §10 (helper models), §11 (clustering).
+
+1. [ ] **Linear-regression comparison (D1):** predict the 1–7 urgency score, call a predicted score above 4 urgent, and compare with the main model on the same folds (MAE, MSE, R² and F1).
+2. [ ] **Error analysis (D2, D7):** which urgent posts are missed, what causes the false alarms, and the 6 texts with conflicting labels.
+3. [ ] **Final test:** the main model with helpers on the untouched 20% test set, used **once**, after every decision is final.
+4. [ ] **Full run and wrap-up:** run the whole notebook from top to bottom, write the final summary, finish `PROJECT_JOURNEY.md`.
+
+**Optional, not decided yet (before step 3):**
+- [ ] Overlapping clustering (Gaussian Mixture or Fuzzy C-Means, Week 13), because the four types overlap (Silhouette 0.29). The clusters are also being reviewed by the group.
+- [ ] Decision tree and boosting (Lecture 10.2).
 
 ## 6b. Stacking with the human labels (Lecture 10.2: ensemble learning / stacking). D17 decided 2026-12-19
 **Idea (user's request):** the leaky human labels are **predicted from the post** (text + metadata) by helper ("base") models. Their predictions become extra inputs to the urgency ("meta") model.
