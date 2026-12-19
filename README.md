@@ -11,6 +11,8 @@ We apply the course lectures, one notebook section per lecture, to the **Stanfor
 |---|---|
 | `MOOC_Urgency_Project.ipynb` | The Colab notebook: one section per lecture |
 | `stanfordMOOCForumPostsSet.xlsx` | The dataset (Sheet1) |
+| `Run_Grid_Search.ipynb` | Reruns the slow KNN, random forest and SVM grids in Colab (about 2 hours). `run_grid.sh` / `run_grid.bat` do the same on a Mac / Windows laptop |
+| `grid_results/` | Saved Grid Search results |
 | `PLAN.md` | The full plan and the **decision log**, with every choice made and why |
 
 ## How to run (Google Colab)
@@ -33,8 +35,9 @@ If your folder is somewhere else, change `PROJECT_DIR` in the setup cell.
 | §5 Feature selection | 5 | ✅ |
 | Visualization (charts used in every section) | 7 | ✅ |
 | §8 Logistic regression: baseline + parameter study | 8 | ✅ |
-| §8 Grid Search and Random Search | 8 | ⏳ next |
-| Stacking with helper models | 10 | ⏳ |
+| §9 Grid Search: logistic regression, KNN, random forest, SVM | 8, 10, 11 | ✅ |
+| Stacking with helper models | 10 | ⏳ next |
+| Clustering | 13 | ⏳ |
 
 ## Key decisions so far (details in `PLAN.md`)
 - **Target:** urgent yes/no (Urgency > 4) → logistic regression, plus a small linear-regression comparison.

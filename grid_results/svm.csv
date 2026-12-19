@@ -1,0 +1,15 @@
+settings,CV std,f1,precision,recall,accuracy
+"{'C': 0.1, 'class_weight': None, 'kernel': 'linear'}",0.0188,0.5664,0.758,0.4522,0.8687
+"{'C': 0.1, 'class_weight': 'balanced', 'kernel': 'linear'}",0.0051,0.7061,0.6088,0.8406,0.8672
+"{'C': 1, 'class_weight': None, 'kernel': 'linear'}",0.0113,0.7282,0.8244,0.6522,0.9076
+"{'C': 1, 'class_weight': 'balanced', 'kernel': 'linear'}",0.0084,0.7441,0.667,0.8417,0.8902
+"{'C': 10, 'class_weight': None, 'kernel': 'linear'}",0.0073,0.7011,0.7833,0.6347,0.8973
+"{'C': 10, 'class_weight': 'balanced', 'kernel': 'linear'}",0.008,0.7201,0.7214,0.719,0.894
+"{'C': 1, 'class_weight': None, 'gamma': 'scale', 'kernel': 'rbf'}",0.0111,0.5652,0.7778,0.444,0.8704
+"{'C': 1, 'class_weight': None, 'gamma': 0.01, 'kernel': 'rbf'}",0.0148,0.5329,0.741,0.4161,0.8616
+"{'C': 1, 'class_weight': 'balanced', 'gamma': 'scale', 'kernel': 'rbf'}",0.0024,0.6875,0.5911,0.8218,0.8582
+"{'C': 1, 'class_weight': 'balanced', 'gamma': 0.01, 'kernel': 'rbf'}",0.0043,0.5927,0.4693,0.8048,0.7901
+"{'C': 10, 'class_weight': None, 'gamma': 'scale', 'kernel': 'rbf'}",0.0132,0.7151,0.8082,0.6413,0.903
+"{'C': 10, 'class_weight': None, 'gamma': 0.01, 'kernel': 'rbf'}",0.0171,0.6157,0.8077,0.4975,0.8822
+"{'C': 10, 'class_weight': 'balanced', 'gamma': 'scale', 'kernel': 'rbf'}",0.0086,0.7363,0.7368,0.7361,0.9
+"{'C': 10, 'class_weight': 'balanced', 'gamma': 0.01, 'kernel': 'rbf'}",0.0054,0.7254,0.6266,0.8612,0.8762
