@@ -1,6 +1,16 @@
 # MOOC urgency project
 
-Open MOOC_Urgency_Project.ipynb. The tables and charts are saved, so you can present the results immediately.
+| Notebook | What it is |
+|---|---|
+| MOOC_Urgency_Project_short.ipynb | Main project: short version, with saved tables and charts |
+| MOOC_Urgency_Project_full.ipynb | Detailed reference: every experiment behind the decisions (made for Google Colab) |
+| MOOC_Urgency_Project_seif.ipynb | Seif's version: not run yet, needs a CSV copy of the dataset and the imbalanced-learn package |
+
+PLAN.md records the decisions and PROJECT_JOURNEY.md records what we tried. Run_Grid_Search.ipynb and the run_grid files repeat the Grid Search of the full version.
+
+Each person edits only their own notebook. Pull before you start and push when you finish.
+
+The rest of this page is about the short version. Open MOOC_Urgency_Project_short.ipynb. The tables and charts are saved, so you can present the results immediately.
 
 ## Run in VS Code
 
