@@ -1,9 +1,9 @@
 # Plan: Applying Lectures 1–8 to the Stanford MOOC Forum Posts Dataset (Google Colab)
 
-**Status (2026-12-20):** §0–§5, §8–§11 done. Next: linear-regression comparison (D1), error analysis, then the final test-set result.
+**Status (2026-12-20):** the short version is rebuilt, approved by the user and renamed `MOOC_Urgency_Project_final.ipynb` (D25).
 **Rule:** You make every decision. Each one is marked `[D#]` with a recommendation and a status.
 **Rule (2026-12-20): one method per lecture is enough.** The course asks for something from each lecture, not every method or model.
-**Versions (2026-12-20):** `MOOC_Urgency_Project_short.ipynb` = main project, `_full` = detailed reference, `_seif` = Seif's version. The test set has been used in the short version, so no more tuning on it.
+**Versions (2026-12-20):** `MOOC_Urgency_Project_final.ipynb` = main project (the rebuilt short version), `_full` = detailed reference, `_seif` = Seif's version. The test set has been used in the short version, so no more tuning on it.
 **Principle:** Use only what the lectures teach **and** what this dataset needs.
 **Rule (2026-12-19): evidence in code.** Every fact behind a decision must be computed in the notebook, not stated from outside analysis. Any detected property of the data that we use (distribution, structure, duplicates, leakage links, etc.) must also be shown in a graph. Anything else is left out, with the reason written down.
 
@@ -192,10 +192,11 @@ The `results_log` table + a final comparison chart + 5–8 bullet findings.
 
 ## 6. Remaining steps (updated 2026-12-20)
 **Now, in the short version:**
-- [ ] Add a short cell that trains KNN (Lecture 10.1) and SVM (Lecture 11) on the training posts.
-- [ ] Linear regression: use fewer words, because 10,000 overfits.
-- [ ] Make it run in Google Colab (Drive, scikit-learn version).
-- [ ] Describe the clusters more carefully: the word lists guide K-Means.
+- [x] Train KNN (Lecture 10.1) and SVM (Lecture 11) in the notebook.
+- [x] Linear regression with fewer words (1,000).
+- [x] Replace the phrase-guided clusters with the four helper-based types (D25).
+- [x] Code for Google Colab (Drive folder). Not tested in Colab yet.
+- [x] The user reviewed the new version. It is now `MOOC_Urgency_Project_final.ipynb`.
 
 **Earlier list for the full version (no longer required):**
 Done: §0–§5, §8 (logistic regression), §9 (Grid Search on four models, recall-first choice), §10 (helper models), §11 (clustering).
@@ -253,6 +254,7 @@ Done: §0–§5, §8 (logistic regression), §9 (Grid Search on four models, rec
 | D15 | Viz libraries | ⏳ | |
 | D16 | Main metric | F1 of the urgent class (evidence in notebook 8.2; used for the Grid Search, user raised no objection) | 2026-12-19 |
 | D23 | Recall-first rule | Second Grid Search on logistic regression (C × urgent weight, 30 combinations, notebook 9.7): highest recall among settings within 0.015 of the best F1. Gives C=3, urgent × 5: recall 0.852, precision 0.659, F1 0.743. | 2026-12-19 |
+| D25 | Rebuild of the short version | Approved by the user and renamed `_final`. One story from problem to lecturer's list; five models trained on the same folds; four helper-based types replace the 14 phrase-guided groups; check on courses left out. Final model unchanged | 2026-12-20 |
 | D24 | Clustering goal (replaces the goal in D20) | Group the posts *predicted as urgent* into types, choose K by elbow/Silhouette, and judge if the groups make sense (the lecturer's idea, as the user understood it). Result: 4 types, notebook §11 | 2026-12-20 |
 | D17 result | Stacking | Helpers kept, `C=3` for all of them, option B (3 classes) for Confusion/Sentiment. Main model F1 0.743 → 0.752 (strict check 0.754), ceiling with real labels 0.812 (notebook §10) | 2026-12-19 |
 | D22 | Main model after tuning | Logistic regression, l2, C=3, urgent × 5. CV: recall 0.852, precision 0.659, F1 0.743, gap 0.100. C=10 memorises more (gap 0.130); weight 6 costs too many false alarms (notebook 9.8). User asked me to take the decision | 2026-12-19 |

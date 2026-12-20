@@ -31,7 +31,7 @@ The chosen model finds 85% of urgent posts. The default model found 61%.
 
 ### Iteration 1: What exactly are we predicting? (D1, D2)
 - **Options:** yes/no classification, or predicting the 1–7 score with regression.
-- **Decision:** classification with the cut-off "Urgency > 4", as in published work on this dataset. A small linear-regression comparison is planned.
+- **Decision:** classification with the cut-off "Urgency > 4", as in published work on this dataset. A small linear-regression comparison came later (iteration 13).
 - **Problem found:** the dataset also has human labels (Question, Confusion, Sentiment, …) that are strongly linked to urgency (Question: correlation 0.67). A new post would not have them, so using them would be **data leakage**.
 - **Decision:** inputs are the text and its metadata only. The human labels come back later, *predicted* by helper models (section 4).
 
@@ -151,6 +151,16 @@ Changing one setting at a time:
 - **Are the groups accidental?** No: with five other random starts the types are almost identical (Adjusted Rand Index 0.99 to 1.00). They do overlap, so the borders are not sharp.
 - **Topics from the words:** 11 readable topics (homework, peer grading, statistics, videos, certificates, …), but weaker: Silhouette 0.05 and Adjusted Rand Index 0.60 to 0.75. Several simply follow one course.
 
+### Iteration 13: Rebuilding the short version (D25)
+- **Why:** four separate reviews (examiner, code, methods, running it) found that the model was sound but the story and the clustering were weak.
+- **Clustering problem:** the 14 topic groups were guided by word lists we wrote by hand. With the phrase matches shuffled at random, the Silhouette score stayed almost the same (0.195 against 0.201), so the score did not show real groups. The groups and their names also changed when the notebook was run on another computer.
+- **Decision:** use the four types from iteration 12, which come from the helper predictions. With 50 starts instead of 10, five other seeds agree by at least 0.99.
+- **Models:** linear regression, logistic regression, KNN, random forest and SVM are now trained in the notebook on the same folds. Linear regression uses 1,000 words, because 10,000 overfitted (F1 0.51 before, 0.67 now).
+- **New check, whole courses left out:** F1 falls from 0.743 to 0.616. Recall stays near 0.85, but precision falls from 0.659 to 0.533. On a new course, some posts should be labelled first.
+- **Two versions tested:** scikit-learn 1.7.2 and 1.10.0 give the same final test result. Random forest falls from 0.756 to 0.739 in 1.10.0, so logistic regression stays the best choice in both.
+- **Renamed:** the rebuilt short version is now `MOOC_Urgency_Project_final.ipynb`.
+- **Final model unchanged:** test recall 0.891, precision 0.676, F1 0.769. The test set was scored again during the rebuild, but nothing was chosen from it.
+
 ### Consistency check: the same seed everywhere
 - **What:** `random_state=42` is now set on every model that accepts it, as well as the train/test split and the folds. KNN has no random step, so it has no such setting.
 - **Result:** we reran the logistic regression experiments and every score matched the earlier ones. KNN, random forest and SVM were not rerun: random forest already used 42, and our SVM setup does not use the seed.
@@ -169,17 +179,17 @@ Changing one setting at a time:
 
 ## 4. Still to do
 - [x] **Helper models (stacking, D17):** done, see iteration 11
-- [ ] **Linear-regression comparison (D1)**
+- [x] **Linear-regression comparison (D1):** done in the short version, see iteration 13
 - [x] **Clustering (D24):** done, see iteration 12
-- [ ] **Error analysis,** including the 6 texts with conflicting labels
-- [x] **Final result on the test set:** done in `MOOC_Urgency_Project_short.ipynb`, with the same main model and helpers: recall 0.891, precision 0.676, F1 0.769. The test set has now been seen, so the model must not be tuned on this score.
+- [x] **Error analysis:** done in the short version (mistakes by urgency score, with examples). The 6 texts with conflicting labels are listed but not scored
+- [x] **Final result on the test set:** done in the short version (now `MOOC_Urgency_Project_final.ipynb`), with the same main model and helpers: recall 0.891, precision 0.676, F1 0.769. The test set has now been seen, so the model must not be tuned on this score.
 
-**Update 2026-12-20: three versions.** The course asks for something from each lecture, not every method. The short version is now the main project, the full version is the detailed reference, and Seif's version is a source of ideas. The short version also has a linear-regression comparison and a short error analysis. Still to do there: add code for KNN and SVM, use fewer words in the linear regression, make it run in Colab, and describe the clusters more carefully.
+**Update 2026-12-20: three versions.** The course asks for something from each lecture, not every method. The short version is now the main project, the full version is the detailed reference, and Seif's version is a source of ideas. The short version was then rebuilt, see iteration 13.
 
 ## 5. Limits to mention in the report
 - Urgency was scored by people, so some labels are debatable, especially around the cut-off of 4.
-- The same training posts were used to compare many settings, so the cross-validation scores may be slightly optimistic. The test set will show the honest result.
-- All posts come from 11 Stanford courses. The model may work less well on other courses or platforms.
+- The same training posts were used to compare many settings, so the cross-validation scores may be slightly optimistic. The test result (F1 0.769) was not lower.
+- All posts come from 11 Stanford courses. On courses it has never seen, F1 falls to about 0.62 (iteration 13).
 - `reads` and up-votes were recorded some time after posting, so the model fits sorting existing posts, not brand-new ones.
 
 ## 6. References
