@@ -1,52 +1,23 @@
-# Detecting Urgent Posts in MOOC Forums
+# MOOC urgency project
 
-**ECE3403 – Data Analytics and Optimization using Python (AAST, Term 5)**
+Open MOOC_Urgency_Project.ipynb. The tables and charts are saved, so you can present the results immediately.
 
-We apply the course lectures, one notebook section per lecture, to the **Stanford MOOCPosts** dataset: 29,604 forum posts from 11 Stanford online courses, each scored by humans for urgency, confusion, sentiment and more.
+## Run in VS Code
 
-**Goal:** predict whether a student's forum post is **urgent** (Urgency > 4), meaning the instructor should reply soon. The model reads the post text and its metadata.
+1. Clone this repository or extract its ZIP. Open the folder containing the notebook in VS Code.
+2. Select the Python kernel from the existing data-analytics-project environment. This copy was tested with Python 3.15.3 and scikit-learn 1.10.0. For a new virtual environment run python -m pip install -r requirements.txt in its terminal.
+3. Use Run All. Keep the workbook and grid_results folder beside the notebook. The model comparisons take longer than the charts. No Drive connection or separate grid run is needed.
 
-## Files
-| File | What it is |
-|---|---|
-| `MOOC_Urgency_Project.ipynb` | The Colab notebook: one section per lecture |
-| `stanfordMOOCForumPostsSet.xlsx` | The dataset (Sheet1) |
-| `Run_Grid_Search.ipynb` | Reruns the slow KNN, random forest and SVM grids in Colab (about 2 hours). `run_grid.sh` / `run_grid.bat` do the same on a Mac / Windows laptop |
-| `grid_results/` | Saved Grid Search results |
-| `PROJECT_JOURNEY.md` | Everything we tried, what worked, what failed and why (for the report) |
-| `PLAN.md` | The full plan and the **decision log**, with every choice made and why |
+## Short presentation
 
-## How to run (Google Colab)
-1. In Google Drive → **My Drive**, create a folder called **`Data Analytics`**.
-2. Put `stanfordMOOCForumPostsSet.xlsx` and `MOOC_Urgency_Project.ipynb` in it.
-3. Double-click the notebook → it opens in Colab → **Runtime → Run all**.
-4. Allow access to Google Drive when asked.
+- Sections 1 to 3. Start with 29,604 posts. Explain why identical texts stay together and why conflicting texts are set aside. Keep real long posts.
+- Sections 4 and 5. Show the four saved searches. Explain one TF-IDF example and why missing a request costs more than reviewing an extra flag. The five helpers predict features without giving the model the real annotations as inputs.
+- Section 6. Show the confusion matrix. Of 1,103 urgent test posts, 983 were found. Of 1,454 alerts, 471 were false alarms.
+- Section 7. Show the category chart. These are training alerts. The 14 clusters are descriptive. Several groups are about subjects, and the phrases guide K-Means. Cluster IDs may change.
+- Sections 8 and 9. Explain one mistake and the limits of a random split. The final paragraph records the tested run.
 
-If your folder is somewhere else, change `PROJECT_DIR` in the setup cell.
+## Scope
 
-## Progress
-| Section | Lecture | Status |
-|---|---|---|
-| §0 Setup | – | ✅ |
-| §1 Loading and inspection | 1 | ✅ |
-| §2 Missing values + duplicates | 2 | ✅ |
-| §3 Outliers | 3 | ✅ |
-| §4 Encoding (TF-IDF, Word2Vec comparison, one-hot) | 4 | ✅ |
-| Train/test split (section 4.5) | 6 | ✅ |
-| §5 Feature selection | 5 | ✅ |
-| Visualization (charts used in every section) | 7 | ✅ |
-| §8 Logistic regression: baseline + parameter study | 8 | ✅ |
-| §9 Grid Search: logistic regression, KNN, random forest, SVM | 8, 10, 11 | ✅ |
-| §10 Helper models (stacking) | 10 | ✅ |
-| §11 Clustering: types of urgent posts | 13 | ✅ |
+The workbook is the original Stanford MOOC forum dataset supplied by the team. The four CSVs contain earlier five-fold searches, including the older penalty parameter name as a description. The notebook reads scores without passing those strings to the current estimator. It trains the selected models from scratch. The earlier version contains the complete parameter sweeps, optional experiments, grid scripts and earlier manual reviews.  The previous manual match rates apply only to those earlier samples.
 
-## Key decisions so far (details in `PLAN.md`)
-- **Target:** urgent yes/no (Urgency > 4) → logistic regression, plus a small linear-regression comparison.
-- **Inputs:** text + metadata. The other human labels (Question, Confusion, …) are **not** used, because that would be data leakage. `reads`/`up_count` are used under an *instructor-triage* scenario, and the notebook shows the score with and without them.
-- **Cleaning:** 20 unusable rows removed. Duplicate texts are reduced to one row per text (average urgency). 6 texts whose copies disagree on the label are kept out of training.
-- **Outliers:** they are real posts, so every row is kept and `log1p` is applied.
-
-## Working together
-- `git pull` before you start and commit small, clear changes.
-- Colab: **File → Save a copy in GitHub**, or download the `.ipynb` and commit it.
-- Notebooks merge badly. Agree who edits which section, or work on a branch.
+The test split has now been evaluated. Avoid tuning on that score. If you change the model, report that the split has already been seen.
