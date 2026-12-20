@@ -161,6 +161,15 @@ Changing one setting at a time:
 - **Renamed:** the rebuilt short version is now `MOOC_Urgency_Project_final.ipynb`.
 - **Final model unchanged:** test recall 0.891, precision 0.676, F1 0.769. The test set was scored again during the rebuild, but nothing was chosen from it.
 
+### Iteration 14: Teams instead of only kinds (D26, D27)
+- **Linear regression removed** from the final notebook. Urgency is a yes/no decision, so the regression detour was dropped there; it stays in the full notebook.
+- **Problem:** the 4 kinds (question, complaint, discussion, friendly) say how to answer a post, not who should answer it. "Friendly message" says nothing about which team needs the post.
+- **First idea, seed words:** start K-Means from a few words per team. Rejected: the "technical" group only held posts that contained its seed words, so it was a word search, not a group found in the data.
+- **Second idea, plain K-Means on topic words:** remove tone words and words used in fewer than 3 courses (otherwise the groups follow the courses). It found team-like groups on its own.
+- **Choosing K:** Silhouette is about 0.01 for every K, so it could not decide. K = 4 changed with the random start (agreement as low as 0.36) and once named the big general group "technical". K = 5 found the same five groups from every start, so we used it.
+- **Result (flagged training posts):** general course questions 55%, statistics help 14%, admin and submissions 13%, grading and peer review 12%, technical support 6%. The lecturer's list now shows both the team and the kind of each post.
+- **Run:** all outputs in the final notebook now come from one run with Python 3.14.2 and scikit-learn 1.10.0. The test result did not change.
+
 ### Consistency check: the same seed everywhere
 - **What:** `random_state=42` is now set on every model that accepts it, as well as the train/test split and the folds. KNN has no random step, so it has no such setting.
 - **Result:** we reran the logistic regression experiments and every score matched the earlier ones. KNN, random forest and SVM were not rerun: random forest already used 42, and our SVM setup does not use the seed.
@@ -179,7 +188,7 @@ Changing one setting at a time:
 
 ## 4. Still to do
 - [x] **Helper models (stacking, D17):** done, see iteration 11
-- [x] **Linear-regression comparison (D1):** done in the short version, see iteration 13
+- [x] **Linear-regression comparison (D1):** done in iteration 13, then removed from the final notebook (iteration 14)
 - [x] **Clustering (D24):** done, see iteration 12
 - [x] **Error analysis:** done in the short version (mistakes by urgency score, with examples). The 6 texts with conflicting labels are listed but not scored
 - [x] **Final result on the test set:** done in the short version (now `MOOC_Urgency_Project_final.ipynb`), with the same main model and helpers: recall 0.891, precision 0.676, F1 0.769. The test set has now been seen, so the model must not be tuned on this score.

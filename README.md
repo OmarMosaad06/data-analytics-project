@@ -23,7 +23,7 @@ You do not need to run it to present it: the results are saved inside. Every num
    - Windows: `py -m venv .venv` then `.venv\Scripts\python -m pip install -r requirements.txt`
 3. Open the notebook, select the `.venv` kernel and press **Run All**. It took about 7 minutes on an 8 GB M1 Mac.
 
-Tested from top to bottom with scikit-learn 1.7.2 (the saved results) and 1.10.0. The final test result is the same in both. Random forest scores a little lower in 1.10.0 (F1 0.739 instead of 0.756), and the groups differ by a few posts.
+The saved results come from scikit-learn 1.10.0. It also runs with 1.7.2, and the final test result is the same in both. Random forest scores a little higher in 1.7.2 (F1 0.756 instead of 0.739), and the groups differ by a few posts.
 
 **Google Colab** (prepared, but not tested yet): put `stanfordMOOCForumPostsSet.xlsx` and the `grid_results` folder in a Drive folder called `Data Analytics`, then run all cells.
 
@@ -35,9 +35,9 @@ Always use Run All. Some cells change the data, so running one cell twice can gi
 |---|---|
 | Intro, 1 to 3 | The problem, the data, and why accuracy is misleading when only 19% of posts are urgent |
 | 4 and 5 | Why we keep a test set, and how text becomes numbers |
-| 6 | Five models compared, then why we prefer recall |
+| 6 | Four classifiers compared, then why we prefer recall |
 | 7 | Helper models predict labels that a new post does not have |
 | 8 | The final test, where it fails, and what happens on a new course |
-| 9 and 10 | The kinds of urgent posts, and what the lecturer sees |
+| 9 and 10 | The kinds of urgent posts, which team should answer them, and what each team sees |
 
 The test set has been used. Do not change the model because of its test score.

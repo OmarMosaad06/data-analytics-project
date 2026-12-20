@@ -193,7 +193,8 @@ The `results_log` table + a final comparison chart + 5–8 bullet findings.
 ## 6. Remaining steps (updated 2026-12-20)
 **Now, in the short version:**
 - [x] Train KNN (Lecture 10.1) and SVM (Lecture 11) in the notebook.
-- [x] Linear regression with fewer words (1,000).
+- [x] Linear regression with fewer words (1,000), then removed from the final version (D26).
+- [x] Second grouping of the flagged posts by topic, into teams (D27).
 - [x] Replace the phrase-guided clusters with the four helper-based types (D25).
 - [x] Code for Google Colab (Drive folder). Not tested in Colab yet.
 - [x] The user reviewed the new version. It is now `MOOC_Urgency_Project_final.ipynb`.
@@ -254,6 +255,8 @@ Done: §0–§5, §8 (logistic regression), §9 (Grid Search on four models, rec
 | D15 | Viz libraries | ⏳ | |
 | D16 | Main metric | F1 of the urgent class (evidence in notebook 8.2; used for the Grid Search, user raised no objection) | 2026-12-19 |
 | D23 | Recall-first rule | Second Grid Search on logistic regression (C × urgent weight, 30 combinations, notebook 9.7): highest recall among settings within 0.015 of the best F1. Gives C=3, urgent × 5: recall 0.852, precision 0.659, F1 0.743. | 2026-12-19 |
+| D26 | Linear regression in the final version | Removed (user's decision): urgency is treated as a classification problem. Lecture 8.1 is still covered by the confusion matrix, precision, recall, F1 and Grid Search. The comparison stays in the full notebook and the journey | 2026-12-21 |
+| D27 | Teams for flagged posts | Keep the 4 kinds and add teams (user's decision). K-Means on TF-IDF of the flagged posts, without tone words and without words used in fewer than 3 courses. No seed words: a seeded test turned one group into a word search. K = 5 because it is stable across random starts (K = 4 was not); Silhouette is about 0.01 for every K, so it cannot choose K. Teams: general course questions, statistics help, admin and submissions, grading and peer review, technical support | 2026-12-21 |
 | D25 | Rebuild of the short version | Approved by the user and renamed `_final`. One story from problem to lecturer's list; five models trained on the same folds; four helper-based types replace the 14 phrase-guided groups; check on courses left out. Final model unchanged | 2026-12-20 |
 | D24 | Clustering goal (replaces the goal in D20) | Group the posts *predicted as urgent* into types, choose K by elbow/Silhouette, and judge if the groups make sense (the lecturer's idea, as the user understood it). Result: 4 types, notebook §11 | 2026-12-20 |
 | D17 result | Stacking | Helpers kept, `C=3` for all of them, option B (3 classes) for Confusion/Sentiment. Main model F1 0.743 → 0.752 (strict check 0.754), ceiling with real labels 0.812 (notebook §10) | 2026-12-19 |
