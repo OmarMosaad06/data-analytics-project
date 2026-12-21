@@ -168,7 +168,8 @@ Changing one setting at a time:
 - **Second idea, plain K-Means on topic words:** remove tone words and words used in fewer than 3 courses (otherwise the groups follow the courses). It found team-like groups on its own.
 - **Choosing K:** Silhouette is about 0.01 for every K, so it could not decide. K = 4 changed with the random start (agreement as low as 0.36) and once named the big general group "technical". K = 5 found the same five groups from every start, so we used it.
 - **Result (flagged training posts):** general course questions 55%, statistics help 14%, admin and submissions 13%, grading and peer review 12%, technical support 6%. The lecturer's list now shows both the team and the kind of each post.
-- **Run:** all outputs in the final notebook now come from one run with Python 3.14.2 and scikit-learn 1.10.0. The test result did not change.
+- **Chart:** a chart of Silhouette and stability for each K, and a 2D map of the teams.
+- **Run:** the saved outputs come from one Run All in VS Code (Python 3.14.2, scikit-learn 1.7.2). The test result did not change. On 1.7.2, K = 4 and K = 5 were about equally stable (0.75 and 0.77); on 1.10, K = 4 was not (0.36 against 0.84).
 
 ### Consistency check: the same seed everywhere
 - **What:** `random_state=42` is now set on every model that accepts it, as well as the train/test split and the folds. KNN has no random step, so it has no such setting.
