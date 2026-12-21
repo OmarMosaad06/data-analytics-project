@@ -23,7 +23,7 @@ You do not need to run it to present it: the results are saved inside. Every num
    - Windows: `py -m venv .venv` then `.venv\Scripts\python -m pip install -r requirements.txt`
 3. Open the notebook, select the `.venv` kernel and press **Run All**. It took about 7 minutes on an 8 GB M1 Mac.
 
-The saved results come from scikit-learn 1.10.0. It also runs with 1.7.2, and the final test result is the same in both. Random forest scores a little higher in 1.7.2 (F1 0.756 instead of 0.739), and the groups differ by a few posts.
+The saved results come from scikit-learn 1.7.2. It also runs with 1.10.0, and the final test result is the same in both. Random forest scores a little lower in 1.10.0 (F1 0.739 instead of 0.756), and the groups differ by a few posts.
 
 **Google Colab** (prepared, but not tested yet): put `stanfordMOOCForumPostsSet.xlsx` and the `grid_results` folder in a Drive folder called `Data Analytics`, then run all cells.
 
